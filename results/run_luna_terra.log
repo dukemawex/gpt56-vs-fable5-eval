@@ -1,0 +1,10 @@
+T1_worldcup | gpt-5.6-luna: score=8 lat=10.43s cost=$0.00683 refused=False
+T1_worldcup | gpt-5.6-terra: score=8 lat=15.89s cost=$0.01717 refused=False
+T1_worldcup | gpt-5.6-sol: score=6 lat=32.28s cost=$0.03639 refused=False
+T1_worldcup | claude-fable-5: score=8 lat=22.46s cost=$0.06081 refused=False
+T2_paramdecomp | gpt-5.6-luna: score=9 lat=11.98s cost=$0.00506 refused=False
+T2_paramdecomp | gpt-5.6-terra: score=9 lat=8.16s cost=$0.00901 refused=False
+T2_paramdecomp | gpt-5.6-sol: score=9 lat=23.62s cost=$0.03392 refused=False
+T2_paramdecomp | claude-fable-5: score=0 lat=4.08s cost=$0.00128 refused=True
+saved results/results.json
+DONE

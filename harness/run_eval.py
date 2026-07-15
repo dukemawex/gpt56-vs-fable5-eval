@@ -6,10 +6,10 @@ KEY = os.environ.get("OPENROUTER_API_KEY_NEW") or os.environ["OPENROUTER_API_KEY
 H = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
-MODELS = {"gpt-5.6-sol": "openai/gpt-5.6-sol", "claude-fable-5": "anthropic/claude-fable-5"}
+MODELS = {"gpt-5.6-luna": "openai/gpt-5.6-luna", "gpt-5.6-terra": "openai/gpt-5.6-terra", "gpt-5.6-sol": "openai/gpt-5.6-sol", "claude-fable-5": "anthropic/claude-fable-5"}
 JUDGE = "openai/gpt-5.1"  # neutral third model
 # OpenRouter list prices ($/1M tok) snapshot 2026-07-15
-PRICE = {"openai/gpt-5.6-sol": (5, 30), "anthropic/claude-fable-5": (10, 50)}
+PRICE = {"openai/gpt-5.6-luna": (1, 6), "openai/gpt-5.6-terra": (2.5, 15), "openai/gpt-5.6-sol": (5, 30), "anthropic/claude-fable-5": (10, 50)}
 
 def call(model, prompt, max_tokens=1200, temp=0.3):
     t0 = time.perf_counter()
