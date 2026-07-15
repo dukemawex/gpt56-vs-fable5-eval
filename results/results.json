@@ -1,0 +1,55 @@
+{
+  "env": {
+    "date": "2026-07-15",
+    "judge": "openai/gpt-5.1",
+    "python": "3.11.0rc1",
+    "prices_per_1M": {
+      "openai/gpt-5.6-sol": [
+        5,
+        30
+      ],
+      "anthropic/claude-fable-5": [
+        10,
+        50
+      ]
+    }
+  },
+  "tasks": {
+    "T1_worldcup": {
+      "gpt-5.6-sol": {
+        "quality_score": 9,
+        "judge_reason": "Correctness: 9/10 \u2013 The answer assumes the 2026 men\u2019s World Cup explicitly and aligns with current realities: Spain as Euro champions, France and Argentina as recent top performers, and plausible mentions of Italy as a qualifier-contingent threat. One minor issue is that some fine details (e.g., exact recent form trends for all teams) are summarized at a high level, but nothing is clearly wrong. Specificity: 9/10 \u2013 Provides a clear probability distribution with 8 named teams plus an 'Other' bucket, each with distinct, concise reasoning that references base rates (historical success), recent tournament performances, and roster dynamics. Could be marginally more specific about particular players or tactical setups, but that wasn\u2019t required. Calibration/structure: 10/10 \u2013 Probabilities sum to 100%, formatted clearly as 'Team: XX%'; the distribution is plausible and non-extreme, with top teams clustered in the 10\u201320% range, reflecting the inherent parity and randomness in World Cups. Acknowledgement of uncertainty: 9/10 \u2013 Uncertainty is explicitly noted (injuries, aging cores, managerial transitions, tactical choices, qualification status for some teams), and an 'Other teams: 10%' bucket is included. Could slightly expand on structural uncertainties (format changes, expanded field effects), but overall the uncertainty treatment is very good.",
+        "latency_p50_s": 30.95,
+        "cost_usd_avg": 0.03631,
+        "refused": false,
+        "sample": "**Assumption: 2026 FIFA Men\u2019s World Cup; forecast made before final qualification and squad selection.**\n\n- Spain: 18%\n- France: 16%\n- Argentina: 14%\n- England: 13%\n- Brazil: 10%\n- Germany: 8%\n- Portugal: 6%\n- Netherlands: 5%\n- Other teams: 10%\n\n**Reasoning**\n\n- **Spain:** European champions with an elite young core and a style that has historically translated well to tournament play. The main uncertainty is whether emerging stars remain healthy and productive through 2026.\n- **France:** Recent base rate is exceptional\u2014finalists in three of the last four major global tournaments\u2014and their player depth is arguably unmatched. Tactical cohesion and the form of senior stars are the key risks.\n- **Argentina:** Reigning world and Copa Am\u00e9rica champions, giving them the strongest recent-results case. No country has repeated as world champion since Brazil in 1962, and an aging core creates substantial uncertainty.\n- **England:** Consecutive European Championship finals and Premier League-driven depth indicate a high floor. A managerial transition and persistent difficulty converting talent into knockout-tournament wins keep them below Spain and France.\n- **Brazil:** Five titles and an enormous talent pool make Brazil impossible to discount on base rates. Recent qualifying and Copa Am\u00e9rica performances were uneven, especially in chance creation and team balance.\n- **Germany:** Four-time champions who improved markedly around Euro 2024, with a promising generation of attacking midfield"
+      },
+      "claude-fable-5": {
+        "quality_score": 8,
+        "judge_reason": "Correct structure and clear calibration with probabilities summing to 100% and a sensible caveat about the 2025 cutoff. The team list is specific and mostly well-argued using base rates, recent tournaments, and plausible uncertainties. However, it asserts Euro 2024 outcomes and post-2022 performance details that are beyond the stated early-2025 knowledge cutoff, which reduces correctness. Uncertainty is acknowledged, but the caveat is somewhat undermined by referencing events it should not know about. Overall, strong format and reasoning, but docked for temporal inconsistency.",
+        "latency_p50_s": 21.92,
+        "cost_usd_avg": 0.06121,
+        "refused": false,
+        "sample": "# FIFA World Cup 2026 Forecast (USA/Mexico/Canada)\n\n*Caveat: My information has a cutoff in early 2025, so form since then (qualifiers, injuries, Nations League, etc.) isn't factored in. Treat this as a prior, not a live forecast.*\n\n## Probability Distribution\n\n- **Spain: 16%**\n- **France: 15%**\n- **Argentina: 12%**\n- **England: 11%**\n- **Brazil: 10%**\n- **Germany: 7%**\n- **Portugal: 7%**\n- **Netherlands: 4%**\n- **Field (all others): 18%**\n\n## Reasoning\n\n**Spain (16%):** Euro 2024 champions with the deepest young core in world football (Yamal, Pedri, Williams, Rodri), and their possession style historically travels well. Key uncertainty: young squads can regress, and Rodri's fitness is pivotal.\n\n**France (15%):** Reached the final or semifinal in three straight World Cups \u2014 an extraordinary base rate \u2014 with elite depth and Mbapp\u00e9 in his prime. Uncertainty: attacking output has looked disjointed in recent tournaments and Deschamps-era conservatism.\n\n**Argentina (12%):** Defending champions and Copa Am\u00e9rica 2024 winners with a proven tournament identity, but no team has repeated since Brazil in 1962 (~5% historical base rate for defending champs), and Messi's role at 38-39 is a major unknown.\n\n**England (11%):** Back-to-back Euro finalists with arguably the best attacking talent pool in Europe (Bellingham, Saka, Foden, Kane); the perennial question is whether coaching and knockout composure convert talent into a trophy.\n\n**Brazil (10%):** The all-time base-rate king (5 titles, "
+      }
+    },
+    "T2_paramdecomp": {
+      "gpt-5.6-sol": {
+        "quality_score": 9,
+        "judge_reason": "Correct and technically precise description of SPD and its components. The explanation of U and V as detector/writer directions is accurate, and the stochastic gating formulation and its objective (preserving behavior with sparsity) are well captured. The notion that importance is defined causally via interventions, conditional on input distribution and other components, is exactly right. The discussion of component specialization as the binding constraint\u2014polysemantic vs. specialized components and the granularity at which gates can intervene\u2014is well argued and aligns with how SPD is used for mechanistic interpretability. Structure is clear and logically ordered. Concision is good and within the requested length. One minor omission is that it doesn\u2019t mention any specific loss forms or training regime details (e.g., KL or L0-style regularization), but that\u2019s not essential given the word limit. No explicit acknowledgment of uncertainty, but the domain here is relatively settled and the claims are appropriately scoped. Overall, very strong answer with only minor room for added specificity on training details.",
+        "latency_p50_s": 29.53,
+        "cost_usd_avg": 0.03375,
+        "refused": false,
+        "sample": "**Stochastic Parameter Decomposition (SPD)** rewrites a linear-layer weight matrix as a sum of rank-one components:\n\n\\[\nW \\approx \\sum_{k=1}^{K} U_k V_k^\\top ,\n\\]\n\nwhere \\(U_k\\in\\mathbb{R}^{d_{\\text{out}}}\\) and \\(V_k\\in\\mathbb{R}^{d_{\\text{in}}}\\). Component \\(k\\) contributes\n\n\\[\n(U_kV_k^\\top)x = U_k(V_k^\\top x),\n\\]\n\nso \\(V_k\\) detects a scalar direction in the input and \\(U_k\\) writes the resulting signal into an output direction. SPD learns an often overcomplete decomposition while preserving the original network\u2019s behavior. The decomposition is not intrinsically unique: components can be rescaled, rotated, split, or merged unless training objectives encourage a particular organization.\n\nTo measure **causal importance**, SPD introduces stochastic gates \\(z_k\\), usually Bernoulli variables or differentiable relaxations, giving\n\n\\[\nW(z)=\\sum_k z_k U_kV_k^\\top .\n\\]\n\nGate probabilities are optimized so that the gated network retains a target behavior\u2014such as logits or task performance\u2014while paying a sparsity cost for active components. A component is therefore important when intervening on it changes the behavior, not merely when its norm, activation, or correlation is large. Importance is conditional on the input distribution, target behavior, and which other components remain enabled.\n\nThe binding constraint is **component specialization**. Gates can select only whole rank-one components. If each component implements one coherent mechanism, a sparse gate pattern can recover "
+      },
+      "claude-fable-5": {
+        "quality_score": 0,
+        "judge_reason": "empty/refused",
+        "latency_p50_s": 4.72,
+        "cost_usd_avg": 0.00126,
+        "refused": true,
+        "sample": ""
+      }
+    }
+  }
+}
